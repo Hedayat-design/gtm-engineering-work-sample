@@ -1,4 +1,58 @@
-# Manifest
+# GTM engineering work sample - modelling Peec AI's go-to-market
+
+A work sample by **Hedayat Ullah**. It models the go-to-market of
+[Peec AI](https://peec.ai) - an AI-search visibility platform - as a
+version-controlled, agent-operable codebase, using the Cargo "Manifest"
+template described further down this file.
+
+**It is built entirely from public sources and is not affiliated with Peec AI.**
+Every company fact traces to a source named in the file that makes the claim.
+There is no access to Peec AI systems, data, customers or internal strategy, and
+nothing here should be read as such. The full framing is in
+[`context/global/portfolio-demo-scope.md`](context/global/portfolio-demo-scope.md).
+
+## What to look at
+
+The authored work is the eleven files in [`context/`](context/) - the knowledge
+layer an agent reads before it acts. Together they tell one story: a segment, the
+person who buys, the job they are hiring the product to do, the incumbent that
+usually wins instead, the objection that follows, a detectable buying signal, and
+two motions that consume it.
+
+The part worth reviewing is the epistemic discipline, because this template
+treats every context file as a claim you are willing to let an agent act on:
+
+- **One file is marked `validated`** - `context/proof/peec-ai-public-traction.md` -
+  and it argues for the label rather than asserting it: the same figures appear
+  verbatim in three independently published Peec AI job postings. It is
+  explicitly *not* marked `proven`, because the figures are self-reported.
+- **The buying signal stays `hypothesis`**, so the repo's lint rule forbidding
+  outreach from citing unvalidated claims actually has something to bite on. The
+  outreach motion cites the validated proof alone and names the signal only as
+  the queue it consumes.
+- **Inference is labelled as inference.** The jobs-to-be-done file states that
+  its evidence is inferred and names the two public footholds the inference
+  rests on.
+- **Both motions carry a success metric fixed before any copy exists**, and the
+  alternatives file has a "loses when" section conceding where the incumbent
+  SEO suite is the right call.
+
+`npm run lint:context` passes at 0 errors, 0 warnings.
+
+## What is scaffolding
+
+`context/` is authored. The `plan/`, `infra/`, `initiatives/`, `cadence/` and
+`outputs/` layers are the unmodified Cargo template - they carry `_template.md`
+placeholders, not authored content, and are left in place to show where this
+work would connect to a running system.
+
+One fix of my own is in `scripts/ci/lint-context.ts`: as shipped it split file
+paths on `/`, so on Windows every check silently passed and the template files
+were linted as real content. It now normalises with `path.sep` first.
+
+---
+
+# About the template: Manifest, by Cargo
 
 **Your GTM is a codebase. Own it.**
 
